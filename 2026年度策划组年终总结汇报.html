@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026年度策划组年终总结 - 张倩</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js for crisp responsive data visualization -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Inter & Noto Sans SC fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            apple: {
+              bg: '#f5f5f7',
+              card: '#ffffff',
+              ink: '#1d1d1f',
+              muted: '#6e6e73',
+              blue: '#0066cc',
+              cyan: '#00a3e0',
+              border: 'rgba(0, 0, 0, 0.06)',
+            }
+          },
+          boxShadow: {
+            'soft': '0 12px 32px -8px rgba(0, 0, 0, 0.06), 0 2px 8px -2px rgba(0, 0, 0, 0.03)',
+            'soft-hover': '0 20px 44px -10px rgba(0, 102, 204, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth scrolling and crisp rendering */
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+      background-color: #f5f5f7;
+      color: #1d1d1f;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    /* Full-screen slide sections */
+    .slide {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Subtle fade-up reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.is-visible .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+    .delay-4 { transition-delay: 0.32s; }
+
+    /* Decorative glassmorphic orb for P1 Cover */
+    .hero-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Oversized chapter number styling */
+    .chapter-number {
+      font-size: clamp(7rem, 18vw, 15rem);
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      background: linear-gradient(135deg, #0066cc 0%, #00a3e0 50%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+    }
+
+    /* Print to PDF styles */
+    @media print {
+      html {
+        scroll-snap-type: none;
+        background: #ffffff !important;
+      }
+      header, .side-dots, .keyboard-hint {
+        display: none !important;
+      }
+      .slide {
+        min-height: 100vh;
+        page-break-after: always;
+        break-after: page;
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .shadow-soft {
+        box-shadow: none !important;
+        border: 1px solid #e5e7eb !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans text-apple-ink selection:bg-apple-blue selection:text-white">
+
+  <!-- Top Minimal Sticky Navigation Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/75 border-b border-black/5">
+    <div class="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-gradient-to-br from-apple-blue to-apple-cyan text-white text-[11px] font-bold">26</span>
+        <span class="text-sm font-semibold tracking-tight text-apple-ink">2026年度策划组年终总结</span>
+        <span id="nav-badge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-black/5 text-apple-muted">
+          P1 / P5
+        </span>
+      </div>
+
+      <!-- Quick Jump Links -->
+      <nav class="hidden md:flex items-center gap-1 text-xs font-medium text-apple-muted">
+        <a href="#p1" class="nav-link px-3 py-1.5 rounded-full hover:bg-black/5 transition-colors" data-target="p1">P1 封面</a>
+        <a href="#p2" class="nav-link px-3 py-1.5 rounded-full hover:bg-black/5 transition-colors" data-target="p2">P2 目录</a>
+        <a href="#p3" class="nav-link px-3 py-1.5 rounded-full hover:bg-black/5 transition-colors" data-target="p3">P3 01章节</a>
+        <a href="#p4" class="nav-link px-3 py-1.5 rounded-full hover:bg-black/5 transition-colors" data-target="p4">P4 业绩分析</a>
+        <a href="#p5" class="nav-link px-3 py-1.5 rounded-full hover:bg-black/5 transition-colors" data-target="p5">P5 02章节</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="text-xs font-medium px-3 py-1.5 rounded-full border border-black/10 hover:bg-black/5 transition-colors text-apple-ink">
+          导出 PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right Side Progress Dots -->
+  <aside class="side-dots fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col gap-3" aria-label="页面进度">
+    <a href="#p1" class="dot w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-apple-blue transition-all duration-300" data-dot="p1" title="P1 封面"></a>
+    <a href="#p2" class="dot w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-apple-blue transition-all duration-300" data-dot="p2" title="P2 目录"></a>
+    <a href="#p3" class="dot w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-apple-blue transition-all duration-300" data-dot="p3" title="P3 01业绩分析"></a>
+    <a href="#p4" class="dot w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-apple-blue transition-all duration-300" data-dot="p4" title="P4 业绩分析详情"></a>
+    <a href="#p5" class="dot w-2.5 h-2.5 rounded-full bg-black/20 hover:bg-apple-blue transition-all duration-300" data-dot="p5" title="P5 02成果回顾"></a>
+  </aside>
+
+  <!-- Bottom Subtle Keyboard Hint -->
+  <div class="keyboard-hint fixed bottom-5 right-6 z-40 hidden lg:flex items-center gap-2 text-[11px] text-apple-muted bg-white/75 backdrop-blur-md px-3 py-1.5 rounded-full border border-black/5 shadow-sm">
+    <span>键盘</span>
+    <kbd class="px-1.5 py-0.5 rounded bg-black/5 font-mono text-[10px] text-apple-ink">↑</kbd>
+    <kbd class="px-1.5 py-0.5 rounded bg-black/5 font-mono text-[10px] text-apple-ink">↓</kbd>
+    <span>/</span>
+    <kbd class="px-1.5 py-0.5 rounded bg-black/5 font-mono text-[10px] text-apple-ink">←</kbd>
+    <kbd class="px-1.5 py-0.5 rounded bg-black/5 font-mono text-[10px] text-apple-ink">→</kbd>
+    <span>翻页</span>
+  </div>
+
+  <main>
+    <!-- =================================================================
+         P1: 封面 (Cover Slide)
+    ================================================================== -->
+    <section id="p1" class="slide px-6 pt-20 pb-12 overflow-hidden is-visible">
+      <!-- Minimalist glassmorphic light orbs -->
+      <div class="hero-orb w-[34rem] h-[34rem] bg-blue-400/20 -top-24 -right-24"></div>
+      <div class="hero-orb w-[28rem] h-[28rem] bg-cyan-300/20 bottom-0 left-1/4"></div>
+      <div class="hero-orb w-[20rem] h-[20rem] bg-indigo-200/25 top-1/3 left-[-5rem]"></div>
+
+      <div class="max-w-6xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-8">
+          <div class="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur border border-black/5 shadow-sm mb-8">
+            <span class="w-2 h-2 rounded-full bg-apple-blue"></span>
+            <span class="text-xs font-semibold tracking-widest text-apple-blue uppercase">ANNUAL REVIEW · 2026</span>
+          </div>
+
+          <h1 class="reveal delay-1 text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-apple-ink leading-[1.12]">
+            2026年度<br />
+            <span class="bg-gradient-to-r from-apple-blue via-sky-500 to-apple-cyan bg-clip-text text-transparent">
+              策划组年终总结
+            </span>
+          </h1>
+
+          <p class="reveal delay-2 mt-6 text-lg sm:text-2xl font-light text-apple-muted tracking-wide">
+            聚焦增长 · 复盘沉淀 · 向新而行
+          </p>
+
+          <div class="reveal delay-3 mt-14 pt-8 border-t border-black/10 flex flex-wrap items-center gap-8 text-sm sm:text-base">
+            <div class="flex items-center gap-3">
+              <span class="text-apple-muted">汇报人</span>
+              <span class="font-semibold text-apple-ink px-3 py-1 rounded-full bg-white shadow-sm border border-black/5">张倩</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-apple-muted">日期</span>
+              <span class="font-medium text-apple-ink">2027.1.11</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Abstract Geometric Glass Visual on the Right -->
+        <div class="hidden lg:flex lg:col-span-4 justify-center items-center reveal delay-4">
+          <div class="relative w-72 h-72">
+            <div class="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-white/70 to-white/20 backdrop-blur-2xl border border-white/80 shadow-soft rotate-6"></div>
+            <div class="absolute inset-4 rounded-[2rem] bg-gradient-to-tr from-apple-blue/90 to-apple-cyan/80 shadow-xl -rotate-3 flex flex-col justify-between p-7 text-white">
+              <div class="flex justify-between items-start">
+                <span class="text-xs font-semibold tracking-widest opacity-80">PLANNING</span>
+                <span class="text-xs font-mono opacity-80">2026</span>
+              </div>
+              <div>
+                <div class="text-5xl font-bold tracking-tight">112.6%</div>
+                <div class="text-xs mt-1.5 opacity-85 font-light">年度业绩目标达成率</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         P2: 目录 (Table of Contents)
+    ================================================================== -->
+    <section id="p2" class="slide px-6 py-24">
+      <div class="max-w-6xl mx-auto w-full">
+        <div class="reveal mb-12">
+          <div class="text-xs font-bold tracking-[0.2em] text-apple-blue uppercase mb-3">CONTENTS</div>
+          <h2 class="text-4xl sm:text-5xl font-bold tracking-tight text-apple-ink">目录</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- 01 业绩分析 -> P3 -->
+          <a href="#p3" class="reveal delay-1 group bg-white rounded-3xl p-8 shadow-soft hover:shadow-soft-hover border border-black/5 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between min-h-[260px]">
+            <div class="flex items-start justify-between">
+              <span class="text-5xl font-bold tracking-tight text-apple-blue/90 group-hover:text-apple-blue transition-colors">01</span>
+              <span class="w-9 h-9 rounded-full bg-apple-bg group-hover:bg-apple-blue group-hover:text-white flex items-center justify-center transition-colors text-apple-muted">
+                →
+              </span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-apple-ink mb-2">业绩分析</h3>
+              <p class="text-sm text-apple-muted leading-relaxed">目标达成、同比增长与业绩贡献拆解</p>
+            </div>
+          </a>
+
+          <!-- 02 工作回顾 -> P5 -->
+          <a href="#p5" class="reveal delay-2 group bg-white rounded-3xl p-8 shadow-soft hover:shadow-soft-hover border border-black/5 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between min-h-[260px]">
+            <div class="flex items-start justify-between">
+              <span class="text-5xl font-bold tracking-tight text-apple-cyan/90 group-hover:text-apple-blue transition-colors">02</span>
+              <span class="w-9 h-9 rounded-full bg-apple-bg group-hover:bg-apple-blue group-hover:text-white flex items-center justify-center transition-colors text-apple-muted">
+                →
+              </span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-apple-ink mb-2">工作回顾</h3>
+              <p class="text-sm text-apple-muted leading-relaxed">重点项目、交付沉淀与团队协作</p>
+            </div>
+          </a>
+
+          <!-- 03 能力复盘与反思 (待续) -->
+          <div class="reveal delay-3 bg-white/60 rounded-3xl p-8 border border-black/5 flex flex-col justify-between min-h-[260px] opacity-80">
+            <div class="flex items-start justify-between">
+              <span class="text-5xl font-bold tracking-tight text-black/20">03</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-black/5 text-apple-muted">待续</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-apple-ink/75 mb-2">能力复盘与反思</h3>
+              <p class="text-sm text-apple-muted leading-relaxed">短板剖析、方法论迭代与组织提效</p>
+            </div>
+          </div>
+
+          <!-- 04 未来工作计划 (待续) -->
+          <div class="reveal delay-4 bg-white/60 rounded-3xl p-8 border border-black/5 flex flex-col justify-between min-h-[260px] opacity-80">
+            <div class="flex items-start justify-between">
+              <span class="text-5xl font-bold tracking-tight text-black/20">04</span>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-black/5 text-apple-muted">待续</span>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-apple-ink/75 mb-2">未来工作计划</h3>
+              <p class="text-sm text-apple-muted leading-relaxed">2027年战略目标与关键落地路径</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         P3: 章节页 01 业绩分析 (Chapter Divider)
+    ================================================================== -->
+    <section id="p3" class="slide px-6 py-24 overflow-hidden">
+      <div class="hero-orb w-[30rem] h-[30rem] bg-blue-500/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+      <div class="max-w-5xl mx-auto w-full text-center relative z-10">
+        <div class="reveal text-xs font-bold tracking-[0.25em] text-apple-muted uppercase mb-2">CHAPTER 01</div>
+        <div class="reveal delay-1 chapter-number font-extrabold tracking-tighter mb-4">01</div>
+        <h2 class="reveal delay-2 text-4xl sm:text-6xl font-bold tracking-tight text-apple-ink">业绩分析</h2>
+        <p class="reveal delay-3 mt-5 text-lg sm:text-xl font-light text-apple-muted tracking-wide">
+          目标达成 · 同比增长 · 贡献拆解
+        </p>
+        <div class="reveal delay-4 mt-10">
+          <a href="#p4" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white shadow-soft border border-black/5 text-sm font-medium text-apple-blue hover:bg-apple-blue hover:text-white transition-all">
+            查看核心数据与图表 <span>↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         P4: 业绩分析详情页 (Core Data & Growth Chart)
+    ================================================================== -->
+    <section id="p4" class="slide px-6 py-20">
+      <div class="max-w-7xl mx-auto w-full space-y-6">
+        <!-- Section Header -->
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2">
+          <div>
+            <div class="text-xs font-bold tracking-[0.2em] text-apple-blue uppercase mb-1">01 / PERFORMANCE OVERVIEW</div>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-apple-ink">2026年业绩核心数据与趋势</h2>
+          </div>
+          <span class="text-xs text-apple-muted">单位：人民币（元）</span>
+        </div>
+
+        <!-- Top Core KPI Cards (First: Core Data) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <!-- KPI 1: 2026年实际完成 -->
+          <div class="reveal delay-1 bg-gradient-to-br from-apple-blue to-[#0077ed] text-white rounded-3xl p-6 shadow-soft flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-medium text-white/85">2026年实际完成</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur">
+                达成率 112.6%
+              </span>
+            </div>
+            <div class="mt-4">
+              <div class="text-3xl sm:text-[2rem] font-bold tracking-tight tabular-nums">¥225,289.9</div>
+              <div class="text-xs text-white/75 mt-1.5">稳健超额达成年度基础目标</div>
+            </div>
+          </div>
+
+          <!-- KPI 2: 2026年年初目标 -->
+          <div class="reveal delay-2 bg-white rounded-3xl p-6 shadow-soft border border-black/5 flex flex-col justify-between">
+            <span class="text-sm font-medium text-apple-muted">2026年年初目标</span>
+            <div class="mt-4">
+              <div class="text-3xl font-bold tracking-tight text-apple-ink tabular-nums">¥200,000</div>
+              <div class="text-xs font-medium text-emerald-600 mt-1.5 inline-flex items-center gap-1">
+                <span>▲</span> 超额完成 +¥25,289.9
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 3: 同比2025年增长 -->
+          <div class="reveal delay-3 bg-white rounded-3xl p-6 shadow-soft border border-black/5 flex flex-col justify-between">
+            <span class="text-sm font-medium text-apple-muted">同比2025年增长</span>
+            <div class="mt-4">
+              <div class="text-3xl font-bold tracking-tight text-apple-blue tabular-nums">+6.1%</div>
+              <div class="text-xs text-apple-muted mt-1.5">
+                较2025年 ¥212,287 增加 ¥13,002.9
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 4: 实习生业绩贡献 -->
+          <div class="reveal delay-4 bg-white rounded-3xl p-6 shadow-soft border border-black/5 flex flex-col justify-between">
+            <span class="text-sm font-medium text-apple-muted">实习生业绩贡献</span>
+            <div class="mt-4">
+              <div class="text-3xl font-bold tracking-tight text-apple-ink tabular-nums">¥54,000</div>
+              <div class="text-xs text-apple-muted mt-1.5">
+                朱轩 + 史存真 | 占比 <strong class="text-apple-ink">24.0%</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Section (Clear 2-column layout) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Left Chart: Bar/Line Combo -->
+          <div class="reveal delay-2 lg:col-span-7 bg-white rounded-3xl p-6 shadow-soft border border-black/5 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-apple-ink">业绩对比与增长趋势</h3>
+                <p class="text-xs text-apple-muted mt-0.5">含 2026年年中冲刺目标（¥250,000）参考虚线</p>
+              </div>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-apple-bg text-apple-muted">
+                柱状 + 参考线
+              </span>
+            </div>
+            <div class="relative h-64 sm:h-72 w-full">
+              <canvas id="comparisonChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Right Chart: Donut Chart -->
+          <div class="reveal delay-3 lg:col-span-5 bg-white rounded-3xl p-6 shadow-soft border border-black/5 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-base font-bold text-apple-ink">2026年业绩构成拆解</h3>
+                <p class="text-xs text-apple-muted mt-0.5">核心/正式成员 vs 实习生贡献占比</p>
+              </div>
+            </div>
+            <div class="relative h-56 sm:h-60 w-full flex items-center justify-center">
+              <canvas id="donutChart"></canvas>
+            </div>
+            <div class="mt-3 pt-3 border-t border-black/5 grid grid-cols-2 gap-3 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-apple-blue shrink-0"></span>
+                <div>
+                  <div class="text-apple-muted">核心/正式成员</div>
+                  <div class="font-semibold text-apple-ink tabular-nums">¥171,289.9 (76.0%)</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-apple-cyan shrink-0"></span>
+                <div>
+                  <div class="text-apple-muted">实习生（朱轩+史存真）</div>
+                  <div class="font-semibold text-apple-ink tabular-nums">¥54,000 (24.0%)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Contextual Note Card -->
+        <div class="reveal delay-4 bg-white/85 backdrop-blur rounded-2xl p-5 border border-apple-blue/15 shadow-sm flex flex-col sm:flex-row sm:items-center gap-4">
+          <div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-apple-blue/10 text-apple-blue shrink-0 font-bold text-sm">
+            i
+          </div>
+          <div class="text-sm text-apple-ink/90 leading-relaxed">
+            <strong class="text-apple-blue font-semibold">年中目标动态说明：</strong>
+            年中因实习生朱旋转正，团队曾计划冲刺 <strong>¥250,000</strong> 业绩目标；7月因朱旋离职并完成新实习生汰换交接，最终稳步守住并超额完成年初 <strong>¥200,000</strong> 目标。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         P5: 章节页 02 成果回顾 (Chapter Divider)
+    ================================================================== -->
+    <section id="p5" class="slide px-6 py-24 overflow-hidden">
+      <div class="hero-orb w-[30rem] h-[30rem] bg-cyan-400/15 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+      <div class="max-w-5xl mx-auto w-full text-center relative z-10">
+        <div class="reveal text-xs font-bold tracking-[0.25em] text-apple-muted uppercase mb-2">CHAPTER 02</div>
+        <div class="reveal delay-1 chapter-number font-extrabold tracking-tighter mb-4">02</div>
+        <h2 class="reveal delay-2 text-4xl sm:text-6xl font-bold tracking-tight text-apple-ink">成果回顾</h2>
+        <p class="reveal delay-3 mt-5 text-lg sm:text-xl font-light text-apple-muted tracking-wide">
+          重点项目 · 交付沉淀 · 团队协作
+        </p>
+        <div class="reveal delay-4 mt-10 flex items-center justify-center gap-3">
+          <a href="#p2" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white shadow-soft border border-black/5 text-sm font-medium text-apple-ink hover:bg-black/5 transition-all">
+            返回目录
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // -----------------------------------------------------------------
+    // 1. Intersection Observer for Reveal Animations & Active Nav State
+    // -----------------------------------------------------------------
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const navLinks = document.querySelectorAll('.nav-link');
+    const dots = document.querySelectorAll('.dot');
+    const navBadge = document.getElementById('nav-badge');
+
+    let currentSlideIndex = 0;
+
+    function updateActiveUI(index) {
+      currentSlideIndex = index;
+      const slideId = slides[index].id;
+      if (navBadge) {
+        navBadge.textContent = `P${index + 1} / P${slides.length}`;
+      }
+
+      navLinks.forEach(link => {
+        const isActive = link.dataset.target === slideId;
+        link.classList.toggle('bg-apple-blue/10', isActive);
+        link.classList.toggle('text-apple-blue', isActive);
+        link.classList.toggle('font-semibold', isActive);
+      });
+
+      dots.forEach(dot => {
+        const isActive = dot.dataset.dot === slideId;
+        dot.classList.toggle('bg-apple-blue', isActive);
+        dot.classList.toggle('scale-125', isActive);
+        dot.classList.toggle('bg-black/20', !isActive);
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          const idx = slides.indexOf(entry.target);
+          if (idx !== -1) {
+            updateActiveUI(idx);
+          }
+        }
+      });
+    }, { threshold: 0.45 });
+
+    slides.forEach(slide => observer.observe(slide));
+
+    // -----------------------------------------------------------------
+    // 2. Keyboard Navigation (Arrow Up/Down/Left/Right)
+    // -----------------------------------------------------------------
+    document.addEventListener('keydown', (e) => {
+      if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) {
+        e.preventDefault();
+        const next = Math.min(currentSlideIndex + 1, slides.length - 1);
+        slides[next].scrollIntoView({ behavior: 'smooth' });
+      } else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) {
+        e.preventDefault();
+        const prev = Math.max(currentSlideIndex - 1, 0);
+        slides[prev].scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // -----------------------------------------------------------------
+    // 3. Chart.js Data Visualizations on P4
+    // -----------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      Chart.defaults.font.family = '"Inter", "Noto Sans SC", system-ui, sans-serif';
+      Chart.defaults.color = '#6e6e73';
+
+      // Left Chart: 业绩对比与增长趋势 (Bar + Dashed Reference Line)
+      const compCtx = document.getElementById('comparisonChart').getContext('2d');
+      const blueGrad = compCtx.createLinearGradient(0, 0, 0, 280);
+      blueGrad.addColorStop(0, '#0066cc');
+      blueGrad.addColorStop(1, '#38bdf8');
+
+      new Chart(compCtx, {
+        type: 'bar',
+        data: {
+          labels: ['2025年实际完成', '2026年年初目标', '2026年实际完成'],
+          datasets: [
+            {
+              label: '业绩金额（元）',
+              data: [212287, 200000, 225289.9],
+              backgroundColor: ['#cbd5e1', '#93c5fd', blueGrad],
+              borderRadius: 12,
+              borderSkipped: false,
+              barPercentage: 0.56,
+              order: 2,
+            },
+            {
+              label: '2026年中冲刺目标（¥250,000）',
+              data: [250000, 250000, 250000],
+              type: 'line',
+              borderColor: '#f59e0b',
+              borderWidth: 2,
+              borderDash: [6, 6],
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              fill: false,
+              order: 1,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false,
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'end',
+              labels: {
+                boxWidth: 10,
+                boxHeight: 10,
+                usePointStyle: true,
+                font: { size: 12 }
+              }
+            },
+            tooltip: {
+              backgroundColor: 'rgba(29, 29, 31, 0.92)',
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                label: (ctx) => `${ctx.dataset.label}: ¥${Number(ctx.raw).toLocaleString('zh-CN')}`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: false,
+              min: 150000,
+              max: 270000,
+              grid: { color: 'rgba(0,0,0,0.04)' },
+              ticks: {
+                callback: (v) => `¥${(v / 10000).toFixed(0)}w`
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: '#1d1d1f',
+                font: { weight: '500', size: 12 }
+              }
+            }
+          }
+        }
+      });
+
+      // Right Chart: 2026年业绩构成拆解 (Donut Chart)
+      const donutCtx = document.getElementById('donutChart').getContext('2d');
+      new Chart(donutCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['核心/正式成员贡献', '实习生贡献（朱轩+史存真）'],
+          datasets: [{
+            data: [171289.9, 54000],
+            backgroundColor: ['#0066cc', '#00a3e0'],
+            hoverBackgroundColor: ['#0052a3', '#008ec4'],
+            borderWidth: 4,
+            borderColor: '#ffffff',
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(29, 29, 31, 0.92)',
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                label: (ctx) => {
+                  const total = 225289.9;
+                  const pct = ((ctx.raw / total) * 100).toFixed(1);
+                  return `¥${Number(ctx.raw).toLocaleString('zh-CN')} (${pct}%)`;
+                }
+              }
+            }
+          }
+        },
+        plugins: [{
+          id: 'centerText',
+          afterDraw(chart) {
+            const { ctx, chartArea: { left, right, top, bottom } } = chart;
+            const cx = (left + right) / 2;
+            const cy = (top + bottom) / 2;
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#6e6e73';
+            ctx.font = '500 12px "Inter", "Noto Sans SC", sans-serif';
+            ctx.fillText('2026 实际完成', cx, cy - 10);
+            ctx.fillStyle = '#1d1d1f';
+            ctx.font = '700 20px "Inter", "Noto Sans SC", sans-serif';
+            ctx.fillText('¥225,289.9', cx, cy + 16);
+            ctx.restore();
+          }
+        }]
+      });
+    });
+  </script>
+</body>
+</html>
